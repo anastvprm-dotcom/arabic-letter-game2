@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لُعْبَةُ حُرُوفِ الدَّالِ وَالذَّالِ التَّفَاعُلِيَّةُ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 3px solid #0284c7;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px dashed #38bdf8;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #0369a1;
+            margin: 0;
+            font-size: 26pt;
+            font-weight: 900;
+        }
+
+        .header p {
+            color: #0284c7;
+            font-size: 14pt;
+            margin: 5px 0 0 0;
+            font-weight: 700;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 16pt;
+            font-weight: 900;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background-color: #e2e8f0;
+            color: #475569;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+
+        .view-panel {
+            display: none;
+        }
+
+        .view-panel.active {
+            display: block;
+        }
+
+        /* Student Setup Box */
+        .student-id-box {
+            background-color: #f0f9ff;
+            border: 2px solid #7dd3fc;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .student-id-box label {
+            font-size: 16pt;
+            font-weight: 900;
+            color: #0369a1;
+        }
+
+        .student-id-box input {
+            font-size: 18pt;
+            padding: 8px 15px;
+            border-radius: 10px;
+            border: 2px solid #0284c7;
+            width: 180px;
+            text-align: center;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        /* Question Cards */
+        .section-header {
+            background-color: #0284c7;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 18pt;
+            font-weight: 900;
+            margin: 20px 0 15px 0;
+        }
+
+        .question-card {
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+        }
+
+        .q-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .q-image-box {
+            width: 90px;
+            height: 90px;
+            background-color: #f1f5f9;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #cbd5e1;
+        }
+
+        .q-word-display {
+            font-size: 24pt;
+            font-weight: 900;
+            color: #1e293b;
+            flex: 1;
+            text-align: center;
+        }
+
+        .options-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-opt {
+            font-size: 20pt;
+            font-weight: 900;
+            padding: 8px 22px;
+            border-radius: 12px;
+            border: 2px solid #0284c7;
+            background-color: #f0f9ff;
+            color: #0369a1;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-opt:hover {
+            background-color: #bae6fd;
+        }
+
+        .btn-opt.correct-sel {
+            background-color: #22c55e !important;
+            color: white !important;
+            border-color: #15803d !important;
+        }
+
+        .btn-opt.wrong-sel {
+            background-color: #ef4444 !important;
+            color: white !important;
+            border-color: #b91c1c !important;
+        }
+
+        /* Handwriting Area */
+        .handwriting-container {
+            display: none;
+            background-color: #fdf4ff;
+            border: 2px dashed #c084fc;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .handwriting-container.visible {
+            display: block;
+        }
+
+        .handwriting-title {
+            font-size: 14pt;
+            font-weight: 900;
+            color: #7e22ce;
+            margin-bottom: 8px;
+        }
+
+        .canvas-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        canvas {
+            border: 2px solid #a855f7;
+            border-radius: 10px;
+            background-color: #ffffff;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .btn-clear {
+            background-color: #f43f5e;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 12pt;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Action Buttons */
+        .submit-btn {
+            background-color: #16a34a;
+            color: white;
+            font-size: 20pt;
+            font-weight: 900;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 0 #15803d;
+            transition: all 0.1s;
+        }
+
+        .submit-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #15803d;
+        }
+
+        /* Teacher View Styling */
+        .teacher-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .teacher-table th, .teacher-table td {
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            text-align: center;
+            font-size: 13pt;
+        }
+
+        .teacher-table th {
+            background-color: #0284c7;
+            color: white;
+            font-size: 14pt;
+        }
+
+        .student-detail-card {
+            background-color: #f8fafc;
+            border: 2px solid #94a3b8;
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-header {
+            font-size: 16pt;
+            font-weight: 900;
+            color: #0f172a;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .detail-item {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .detail-item img {
+            max-width: 100%;
+            height: 60px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        .tag-correct {
+            color: #16a34a;
+            font-weight: 900;
+        }
+
+        .tag-wrong {
+            color: #dc2626;
+            font-weight: 900;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🎯 لُعْبَةُ حُرُوفِ الدَّالِ وَالذَّالِ التَّفَاعُلِيَّةُ</h1>
+        <p>اخْتِبَارٌ تَفَاعُلِيٌّ مَعَ الكِتَابَةِ اليَدَوِيَّةِ وَلَوْحَةِ المَعَلِّمِ</p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" id="btn-student-tab" onclick="switchTab('student')">👨‍🎓 وَاجِهَةُ الطَّالِبِ</button>
+        <button class="tab-btn" id="btn-teacher-tab" onclick="switchTab('teacher')">👨‍🏫 لَوْحَةُ المُعَلِّمِ (النتائج)</button>
+    </div>
+
+    <!-- STUDENT VIEW -->
+    <div id="student-view" class="view-panel active">
+        <div class="student-id-box">
+            <label for="adm-no">رَقْمُ القَبُولِ (4 أَرْقَامٍ):</label>
+            <input type="text" id="adm-no" maxlength="4" placeholder="مثال: 1024">
+        </div>
+
+        <!-- Section 1: Dal -->
+        <div class="section-header">📌 أَوَّلًا: حَرْفُ الدَّالِ ( د ، ـد )</div>
+        <div id="dal-questions-container"></div>
+
+        <!-- Section 2: Dhal -->
+        <div class="section-header" style="background-color: #0d9488;">📌 ثَانِيًا: حَرْفُ الذَّالِ ( ذ ، ـذ )</div>
+        <div id="dhal-questions-container"></div>
+
+        <button class="submit-btn" onclick="submitStudentWork()">إِرْسَالُ الإِجَابَاتِ وَالانْتِقَالُ لِلطَّالِبِ التَّالِي 🚀</button>
+    </div>
+
+    <!-- TEACHER VIEW -->
+    <div id="teacher-view" class="view-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h2 style="margin: 0; color: #0369a1;">📊 مَلَخَّصُ نَتَائِجِ الـطُّلَّابِ</h2>
+            <button onclick="clearAllData()" style="background-color: #ef4444; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-weight: 700; cursor: pointer;">مسح كل البيانات 🗑️</button>
+        </div>
+
+        <table class="teacher-table">
+            <thead>
+                <tr>
+                    <th>رَقْمُ القَبُولِ</th>
+                    <th>الذَّكاءُ فِي الدَّالِ (من 5)</th>
+                    <th>الذَّكاءُ فِي الذَّالِ (من 5)</th>
+                    <th>المَجْمُوعُ الكُلِّيُّ</th>
+                    <th>النِّسْبَةُ</th>
+                </tr>
+            </thead>
+            <tbody id="teacher-summary-tbody">
+                <!-- Summary rows dynamically added -->
+            </tbody>
+        </table>
+
+        <h2 style="margin-top: 30px; color: #0369a1;">📝 كَرَّاسَةُ كِتَابَةِ الطُّلَّابِ وَالتَّفَاصِيلِ</h2>
+        <div id="teacher-details-container">
+            <!-- Student details cards -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // Question Dataset with SVG Pictures & Correct Answers
+    const questionsData = [
+        // Dal Questions
+        {
+            id: "q1",
+            section: "dal",
+            displayWord: "....لْوٌ",
+            options: ["د", "ـد"],
+            correct: "د",
+            fullWord: "دَلْوٌ",
+            svg: `<svg width="60" height="60" viewBox="0 0 100 100"><path d="M30 35 L70 35 L62 85 L38 85 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/><path d="M30 35 C30 10 70 10 70 35" fill="none" stroke="#1e293b" stroke-width="5"/><ellipse cx="50" cy="35" rx="20" ry="5" fill="#60a5fa"/></svg>`
+        },
+        {
+            id: "q2",
+            section: "dal",
+            displayWord: "جَـ....وَلٌ",
+            options: ["د", "ـد"],
+            correct: "ـد",
+            fullWord: "جَدْوَلٌ",
+            svg: `<svg width="60" height="60" viewBox="0 0 100 100"><rect x="15" y="15" width="70" height="70" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="4"/><line x1="15" y1="38" x2="85" y2="38" stroke="#64748b" stroke-width="4"/><line x1="50" y1="15" x2="50" y2="85" stroke="#64748b" stroke-width="4"/></svg>`
+        },
+        {
+            id: "q3",
+            section: "dal",
+            displayWord: "وَلَ....",
+            options: ["د", "ـد"],
+            correct: "ـد",
+            fullWord: "وَلَدٌ",
+            svg: `<svg width="60" height="60" viewBox="0 0 100 100"><circle cx="50" cy="35" r="20" fill="#fde047"/><path d="M25 85 C25 60 75 60 75 85" fill="#0284c7"/><circle cx="43" cy="30" r="3" fill="#000"/><circle cx="57" cy="30" r="3" fill="#000"/><path d="M43 42 Q50 48 57 42" fill="none" stroke="#000" stroke-width="2"/></svg>`
+        },
+        {
+            id: "q4",
+            section: "dal",
+            displayWord: "قِرْ....",
+            options: ["د", "ـد"],
+            correct: "د",
+            fullWord: "قِرْدٌ",
+            svg: `<svg width="60" height="60" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#b45309"/><circle cx="50" cy="55" r="18" fill="#fde047"/><circle cx="20" cy="45" r="10" fill="#b45309"/><circle cx="80" cy="45" r="10" fill="#b45309"/><circle cx="42" cy="48" r="3" fill="#000"/><circle cx="58" cy="48" r="3" fill="#000"/></svg>`
+        },
+        {
+            id: "q5",
+            section: "dal",
+            displayWord: "جَـ....يـد",
+            options: ["د", "ـد"],
+            correct: "ـد",
+            fullWord: "جَدِيدٌ",
+            svg: `<svg width="60" height="60" viewBox="0 0 100 100"><path d="M20 20 L50 10 L80 20 L80 80 L20 80 Z" fill="#10b981"/><path d="M30 30 L70 30 M30 45 L70 45 M30 60 L50 60" stroke="#fff" stroke-width="4" stroke-linecap="round"/><polygon points="60,50 90,60 70,85" fill="#f59e0b"/></svg>`
+        },
+        // Dhal Questions
+        {
+            id: "q6",
+            section: "dhal",
+            displayWord: "....يْلٌ",
+            options: ["ذ", "ـذ"],
+            correct: "ذ",
+            fullWord: "ذَيْلٌ",
+            svg: `<svg width="60" height="60" viewBox="0 0 100 100"><path d="M20 30 Q50 10 75 40 Q90 60 80 80 Q65 95 40 70 Z" fill="#f97316"/><path d="M75 40 Q90 60 80 80" fill="none" stroke="#ea580c" stroke-width="4"/></svg>`
+        },
+        {
+            id: "q7",
+            section: "dhal",
+            displayWord: "....رَةٌ",
+            options: ["ذ", "ـذ"],
+            correct: "ذ",
+            fullWord: "ذُرَةٌ",
+            svg: `<svg width="60" height="60" viewBox="0 0 100 100"><path d="M50 15 C30 30 30 70 50 85 C70 70 70 30 50 15 Z" fill="#eab308"/><path d="M30 75 C10 60 20 90 45 88 Z" fill="#22c55e"/><path d="M70 75 C90 60 80 90 55 88 Z" fill="#22c55e"/></svg>`
+        },
+        {
+            id: "q8",
+            section: "dhal",
+            displayWord: "تِلْمِـيـ....",
+            options: ["ذ", "ـذ"],
+            correct: "ـذ",
+            fullWord: "تِلْمِيذٌ",
+            svg: `<svg width="60" height="60" viewBox="0 0 100 100"><rect x="30" y="30" width="40" height="50" fill="#3b82f6" rx="5"/><circle cx="50" cy="22" r="12" fill="#fde047"/><rect x="42" y="50" width="16" height="20" fill="#ffffff"/></svg>`
+        },
+        {
+            id: "q9",
+            section: "dhal",
+            displayWord: "حِـ....اءٌ",
+            options: ["ذ", "ـذ"],
+            correct: "ـذ",
+            fullWord: "حِذَاءٌ",
+            svg: `<svg width="60" height="60" viewBox="0 0 100 100"><path d="M15 55 Q20 35 45 35 L60 35 Q85 35 85 60 L85 70 L15 70 Z" fill="#ec4899"/><rect x="15" y="70" width="70" height="8" fill="#9d174d" rx="2"/></svg>`
+        },
+        {
+            id: "q10",
+            section: "dhal",
+            displayWord: "....ئْبٌ",
+            options: ["ذ", "ـذ"],
+            correct: "ذ",
+            fullWord: "ذِئْبٌ",
+            svg: `<svg width="60" height="60" viewBox="0 0 100 100"><polygon points="50,20 20,75 80,75" fill="#64748b"/><polygon points="30,25 20,50 40,40" fill="#475569"/><polygon points="70,25 80,50 60,40" fill="#475569"/><circle cx="40" cy="55" r="4" fill="#fde047"/><circle cx="60" cy="55" r="4" fill="#fde047"/></svg>`
+        }
+    ];
+
+    let currentStudentAnswers = {};
+    let allStudentsData = [];
+
+    // Initialize Questions on Load
+    window.onload = function() {
+        renderQuestions();
+        loadStoredData();
+    };
+
+    function renderQuestions() {
+        const dalContainer = document.getElementById('dal-questions-container');
+        const dhalContainer = document.getElementById('dhal-questions-container');
+
+        dalContainer.innerHTML = '';
+        dhalContainer.innerHTML = '';
+
+        questionsData.forEach(q => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `card-${q.id}`;
+
+            card.innerHTML = `
+                <div class="q-main">
+                    <div class="q-image-box">${q.svg}</div>
+                    <div class="q-word-display" id="word-display-${q.id}">${q.displayWord}</div>
+                    <div class="options-group">
+                        <button class="btn-opt" id="btn-${q.id}-1" onclick="selectAnswer('${q.id}', '${q.options[0]}')">${q.options[0]}</button>
+                        <button class="btn-opt" id="btn-${q.id}-2" onclick="selectAnswer('${q.id}', '${q.options[1]}')">${q.options[1]}</button>
+                    </div>
+                </div>
+                <div class="handwriting-container" id="hw-box-${q.id}">
+                    <div class="handwriting-title">✨ إِجَابَةٌ صَحِيحَةٌ! اُكْتُبْ الكَلِمَةَ كَامِلَةً بِيَدِكَ هُنَا (${q.fullWord}):</div>
+                    <div class="canvas-wrapper">
+                        <canvas id="canvas-${q.id}" width="320" height="90"></canvas>
+                        <button class="btn-clear" onclick="clearCanvas('${q.id}')">مسح 🔄</button>
+                    </div>
+                </div>
+            `;
+
+            if (q.section === 'dal') {
+                dalContainer.appendChild(card);
+            } else {
+                dhalContainer.appendChild(card);
+            }
+
+            // Delay setup canvas to ensure DOM attachment
+            setTimeout(() => setupCanvas(q.id), 50);
+        });
+    }
+
+    function selectAnswer(qId, selectedOption) {
+        const q = questionsData.find(item => item.id === qId);
+        currentStudentAnswers[qId] = {
+            selected: selectedOption,
+            isCorrect: selectedOption === q.correct
+        };
+
+        const btn1 = document.getElementById(`btn-${qId}-1`);
+        const btn2 = document.getElementById(`btn-${qId}-2`);
+        const wordDisp = document.getElementById(`word-display-${qId}`);
+        const hwBox = document.getElementById(`hw-box-${qId}`);
+
+        btn1.classList.remove('correct-sel', 'wrong-sel');
+        btn2.classList.remove('correct-sel', 'wrong-sel');
+
+        const selectedBtn = (btn1.innerText.trim() === selectedOption) ? btn1 : btn2;
+
+        if (selectedOption === q.correct) {
+            selectedBtn.classList.add('correct-sel');
+            wordDisp.innerHTML = `<span style="color:#16a34a">${q.fullWord} ✅</span>`;
+            hwBox.classList.add('visible');
+        } else {
+            selectedBtn.classList.add('wrong-sel');
+            wordDisp.innerHTML = `<span style="color:#dc2626">${q.displayWord} ❌</span>`;
+            hwBox.classList.remove('visible');
+        }
+    }
+
+    // Canvas Handwriting Logic
+    let canvases = {};
+    function setupCanvas(qId) {
+        const canvas = document.getElementById(`canvas-${qId}`);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#0284c7';
+
+        let isDrawing = false;
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            let clientX = e.clientX;
+            let clientY = e.clientY;
+            if (e.touches && e.touches[0]) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            }
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDraw() {
+            isDrawing = false;
+        }
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDraw);
+
+        canvas.addEventListener('touchstart', startDraw, {passive: false});
+        canvas.addEventListener('touchmove', draw, {passive: false});
+        canvas.addEventListener('touchend', stopDraw);
+
+        canvases[qId] = { canvas, ctx };
+    }
+
+    function clearCanvas(qId) {
+        if (canvases[qId]) {
+            const { canvas, ctx } = canvases[qId];
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    function submitStudentWork() {
+        const admInput = document.getElementById('adm-no').value.trim();
+        if (admInput.length !== 4 || isNaN(admInput)) {
+            alert('الرَّجَاءُ إِدْخَالُ رَقْمِ قَبُولٍ صَحِيحٍ مُكَوَّنٍ مِنْ 4 أَرْقَامٍ (مثال: 1024)');
+            return;
+        }
+
+        // Check answered count
+        if (Object.keys(currentStudentAnswers).length < questionsData.length) {
+            if (!confirm('لَمْ يَقُمِ الطَّالِبُ بِالإِجَابَةِ عَنْ جَمِيعِ الأَسْئِلَةِ. هَلْ تُرِيدُ الإِرْسَالَ عَلَى أَيِّ حَالٍ؟')) {
+                return;
+            }
+        }
+
+        // Gather Canvas Data
+        let studentRecord = {
+            admNo: admInput,
+            date: new Date().toLocaleTimeString('ar-EG'),
+            answers: {},
+            dalScore: 0,
+            dhalScore: 0,
+            totalScore: 0
+        };
+
+        questionsData.forEach(q => {
+            const ans = currentStudentAnswers[q.id] || { selected: 'لم يجب', isCorrect: false };
+            let hwData = null;
+
+            if (ans.isCorrect && canvases[q.id]) {
+                hwData = canvases[q.id].canvas.toDataURL();
+            }
+
+            studentRecord.answers[q.id] = {
+                selected: ans.selected,
+                isCorrect: ans.isCorrect,
+                fullWord: q.fullWord,
+                handwriting: hwData
+            };
+
+            if (ans.isCorrect) {
+                if (q.section === 'dal') studentRecord.dalScore++;
+                if (q.section === 'dhal') studentRecord.dhalScore++;
+            }
+        });
+
+        studentRecord.totalScore = studentRecord.dalScore + studentRecord.dhalScore;
+
+        allStudentsData.push(studentRecord);
+        saveDataToStorage();
+
+        alert(`تَمَّ حِفْظُ إِجَابَاتِ الطَّالِبِ (${admInput}) بَنَجَاحٍ! 🎉
+الدرجة: ${studentRecord.totalScore} / 10`);
+
+        // Reset for next student
+        resetStudentForm();
+    }
+
+    function resetStudentForm() {
+        document.getElementById('adm-no').value = '';
+        currentStudentAnswers = {};
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab) {
+        const btnStudent = document.getElementById('btn-student-tab');
+        const btnTeacher = document.getElementById('btn-teacher-tab');
+        const viewStudent = document.getElementById('student-view');
+        const viewTeacher = document.getElementById('teacher-view');
+
+        if (tab === 'student') {
+            btnStudent.classList.add('active');
+            btnTeacher.classList.remove('active');
+            viewStudent.classList.add('active');
+            viewTeacher.classList.remove('active');
+        } else {
+            btnTeacher.classList.add('active');
+            btnStudent.classList.remove('active');
+            viewTeacher.classList.add('active');
+            viewStudent.classList.remove('active');
+            renderTeacherDashboard();
+        }
+    }
+
+    function renderTeacherDashboard() {
+        const tbody = document.getElementById('teacher-summary-tbody');
+        const detailsContainer = document.getElementById('teacher-details-container');
+
+        tbody.innerHTML = '';
+        detailsContainer.innerHTML = '';
+
+        if (allStudentsData.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5">لا تُوجَدُ إِجَابَاتٌ مُسَجَّلَةٌ حَتَّى الآنَ</td></tr>`;
+            detailsContainer.innerHTML = `<p style="text-align:center; color:#64748b;">لا تُوجَدُ بَيَانَاتٌ لِلعَرْضِ.</p>`;
+            return;
+        }
+
+        allStudentsData.forEach(st => {
+            // Summary row
+            const percent = ((st.totalScore / 10) * 100).toFixed(0);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><b>${st.admNo}</b></td>
+                <td>${st.dalScore} / 5</td>
+                <td>${st.dhalScore} / 5</td>
+                <td><b>${st.totalScore} / 10</b></td>
+                <td><span class="${percent >= 50 ? 'tag-correct' : 'tag-wrong'}">${percent}%</span></td>
+            `;
+            tbody.appendChild(tr);
+
+            // Detailed Card
+            const card = document.createElement('div');
+            card.className = 'student-detail-card';
+
+            let itemsHtml = '';
+            questionsData.forEach(q => {
+                const a = st.answers[q.id];
+                const statusTag = a.isCorrect ? `<span class="tag-correct">✅ صح (${a.selected})</span>` : `<span class="tag-wrong">❌ خطأ (${a.selected})</span>`;
+                const imgHtml = a.handwriting ? `<br><b>كِتَابَةُ الطَّالِبِ:</b><br><img src="${a.handwriting}">` : '';
+
+                itemsHtml += `
+                    <div class="detail-item">
+                        <div><b>${q.fullWord}</b></div>
+                        <div>${statusTag}</div>
+                        ${imgHtml}
+                    </div>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="detail-header">
+                    <span>👨‍🎓 رقم القبول: ${st.admNo}</span>
+                    <span>الدرجة الكلية: ${st.totalScore} / 10</span>
+                </div>
+                <div class="detail-grid">
+                    ${itemsHtml}
+                </div>
+            `;
+
+            detailsContainer.appendChild(card);
+        });
+    }
+
+    function saveDataToStorage() {
+        localStorage.setItem('arabic_letters_game_data', JSON.stringify(allStudentsData));
+    }
+
+    function loadStoredData() {
+        const stored = localStorage.getItem('arabic_letters_game_data');
+        if (stored) {
+            try {
+                allStudentsData = JSON.parse(stored);
+            } catch(e) {
+                allStudentsData = [];
+            }
+        }
+    }
+
+    function clearAllData() {
+        if (confirm('هَلْ أَنْتَ مُتَأَكِّدٌ مِنْ مَسْحِ جَمِيعِ بَيَانَاتِ الـطُّلَّابِ؟')) {
+            allStudentsData = [];
+            localStorage.removeItem('arabic_letters_game_data');
+            renderTeacherDashboard();
+        }
+    }
+</script>
+
+</body>
+</html>
